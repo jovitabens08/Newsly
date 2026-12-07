@@ -1,0 +1,53 @@
+1. Decide No of roles
+   guest (no login) -- user -- admin
+   (only "user" and "admin" are stored in DB, guest just means no token)
+
+2. Decide the routes for each user (Frontend pages)
+   Guest:
+   /register
+   /login
+   /articles         ---> show all articles
+   /articles/:id     ---> show one article
+   /search           ---> search articles by keyword
+   /categories/:name ---> show articles of one category
+
+   User (login needed):
+   /profile
+   /preferences      ---> choose favourite topics
+   /myfeed           ---> personalized news
+   /bookmarks        ---> saved articles
+   /history          ---> articles i have read
+
+   Admin:
+   /admin/dashboard
+   /admin/users
+   /admin/articles
+   /admin/categories
+   /admin/sources
+
+3. Deciding the methods for each route (Backend APIs)
+   /register             ---- POST   ---- store the user data in DB
+   /login                ---- POST   ---- validate the user and give JWT
+   /articles             ---- GET    ---- get all articles (with ?category= and ?page=)
+   /articles/search      ---- GET    ---- search articles by keyword
+   /articles/:id         ---- GET    ---- get one article
+   /bookmarks            ---- GET    ---- get my saved articles
+   /bookmarks/:articleId ---- POST   ---- save an article
+   /bookmarks/:articleId ---- DELETE ---- remove a saved article
+   /history              ---- GET    ---- get articles i have read
+   /feed                 ---- GET    ---- get my personalized news
+   /admin/users          ---- GET    ---- see all users
+   /admin/users/:id      ---- PUT    ---- deactivate a user
+
+4. Deciding Security
+   1. For register and login, no token needed. Login gives a JWT.
+   2. For all user routes, use JWT token to validate the user.
+   3. For admin routes, check JWT and also check role == admin.
+   4. Passwords are hashed with bcrypt. Secret keys go in .env file.
+
+5. Deciding Database Collections
+   1. Users ---> store user data (name, email, password, role, isActive, preferredTopics)
+   2. Articles ---> store all news articles (title, description, category, url, publishedAt)
+   3. Bookmarks ---> store which user saved which article
+   4. ReadingHistory ---> store which user read which article
+   5. Categories, NewsSources, Reports ---> admin features
