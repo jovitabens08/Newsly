@@ -1,30 +1,48 @@
 const mongoose = require("mongoose");
 
-let articleSchema = new mongoose.Schema({
-    title:{
+const articleSchema = mongoose.Schema({
+    title: {
         type: String,
         required: [true, "Title is required"]
     },
-    description: String,
-    imageUrl: String,
-    sourceName: String,
-    author: String,
-    category:{
+    description: {
         type: String,
-        required: [true, "Category is required"]
+        default: ""
     },
-    url:{
+    content: {
         type: String,
-        required: true,
-        unique: true 
+        default: ""
     },
-    publishedAt: Date,
-    summary:{
+    imageUrl: {
+        type: String,
+        default: ""
+    },
+    sourceName: {
+        type: String,
+        default: "Unknown"
+    },
+    author: {
+        type: String,
+        default: "Staff Writer"
+    },
+    category: {
+        type: String,
+        required: [true, "Category is required"],
+    },
+    url: {
+        type: String,
+        required: [true, "Article URL is required"],
+        unique: true
+    },
+    publishedAt: {
+        type: Date,
+        default: Date.now
+    },
+    summary: {
         type: String,
         default: ""
     }
-},{ timestamps: true });
+}, { timestamps: true });
 
-let articleModel = mongoose.model("Articles", articleSchema);
-
+const articleModel = mongoose.model("Articles", articleSchema);
 module.exports = articleModel;
