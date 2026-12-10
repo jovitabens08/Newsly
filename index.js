@@ -9,11 +9,13 @@ const historyModel = require("./Schemas/historySchema");
 require('dotenv').config();
 const helmet = require('helmet');
 const limiter = require('express-rate-limit');
+const cors = require('cors');
 
 
 // Creating A Server 
 const app = express();
 app.use(express.json());
+app.use(cors());
 app.use(helmet());
 
 const rateLimit = limiter.rateLimit({
@@ -24,9 +26,6 @@ const rateLimit = limiter.rateLimit({
 
 app.use("/login", rateLimit);
 
-
-app.use(helmet());
-app.use(limiter);
 
 
 function middleware(req, res, next) {
